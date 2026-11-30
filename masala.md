@@ -9,7 +9,7 @@ COMPARTMENT_ID = re.search(r"ocid1\.compartment\.[^\s\"']+", txt).group(0)
 MODEL_ID = (re.search(r"(?:cohere|meta)\.(?!embed)[a-zA-Z0-9._-]+", txt) or ["cohere.command-a-03-2025"])[0]
 
 c = oci.generative_ai_inference.GenerativeAiInferenceClient(
-    oci.config.from_file(), service_endpoint=ENDPOINT, timeout=(10, 180)
+    oci.config.from_file(), service_endpoint=ENDPOINT
 )
 llm = ChatOCIGenAI(
     model_id=MODEL_ID, service_endpoint=ENDPOINT,
@@ -27,8 +27,7 @@ for f in files:
     out = llm.invoke(p).content.strip()
     m = re.search(r"```(?:python)?\n(.*?)\n```", out, re.DOTALL)
     Path(f).write_text((m.group(1) if m else out) + "\n")
-    print("W", f)
-
+    print("Wrote", f)
 
 #==============================================
 #./run.sh > ../errors.txt 2>&1
