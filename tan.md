@@ -59,10 +59,8 @@ llm = ChatOCIGenAI(
         "max_tokens": 4000
     }
 )
- 
- 
+  
 response = llm.invoke(prompt)
- 
 answer = response.content.strip()
  
 with open("ans.txt", "w") as f:
@@ -70,5 +68,8 @@ with open("ans.txt", "w") as f:
  
 print(response.usage_metadata)
 print("done")
+-------------------------------------------------------------------
+./run.sh > ../errors.txt 2>&1
+
  
  
