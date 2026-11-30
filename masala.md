@@ -28,3 +28,8 @@ for f in files:
     m = re.search(r"```(?:python)?\n(.*?)\n```", out, re.DOTALL)
     Path(f).write_text((m.group(1) if m else out) + "\n")
     print("W", f)
+
+
+==============================================
+./run.sh > ../errors.txt 2>&1
+
