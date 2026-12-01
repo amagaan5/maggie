@@ -7,6 +7,10 @@ from config import ENDPOINT, COMPARTMENT_ID, MODEL_ID
  
 with open("config.py", "r") as f:
     config =  f.read()
+
+with open("q.txt", "r") as f:
+    question =  f.read()
+
  
 with open("../pytest/tests.py", "r") as f:
     test =  f.read()
@@ -18,9 +22,7 @@ with open("../pytest/tests.py", "r") as f:
 #     code =  f.read()
  
  
-question = """
-
-"""
+#question = """ """
  
  
  
@@ -71,6 +73,3 @@ print("done")
 
 #-------------------------------------------------------------------
 #./run.sh > ../errors.txt 2>&1
-
- 
- 
